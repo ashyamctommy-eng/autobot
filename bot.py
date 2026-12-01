@@ -51,7 +51,7 @@ def check_card_stripe(cc_data):
         ccx = cc_data.strip()
         parts = ccx.split("|")
         if len(parts) < 4:
-            return "❌ Formato incorrecto. Usa: NUMERO|MES|AÑO|CVV"
+            return "❌ Format incorrect. Use: CARD|MONTH|YEAR|CVV"
         
         n = parts[0]
         mm = parts[1]
@@ -143,7 +143,7 @@ def check_card_stripe(cc_data):
         
         ajax_nonce = get_ajax_nonce(s)
         if not ajax_nonce:
-            return "❌ Error: No se pudo obtener el ajax nonce"
+            return "❌ Error: Could not obtain the AJAX nonce."
         
         # Confirmar setup intent
         confirm_headers = {
@@ -171,11 +171,11 @@ def check_card_stripe(cc_data):
             if "insufficient funds" in error_msg.lower() or "insufficient_funds" in error_msg.lower():
                 return f"✅ <b>APPROVED - LIVE (Sin fondos)</b>\n\n꒰⟡꒱ 𝗖𝗖: <code>{cc_data}</code>\n📧 {email}\n🔑 {password}\n📝 {error_msg}"
             elif "incorrect_number" in error_msg.lower() or "invalid number" in error_msg.lower():
-                return f"❌ <b>DECLINED - Número inválido</b>\n\n꒰⟡꒱ 𝗖𝗖: <code>{cc_data}</code>"
+                return f"❌ <b>DECLINED - INVALID NUMBER</b>\n\n꒰⟡꒱ 𝗖𝗖: <code>{cc_data}</code>"
             elif "expired" in error_msg.lower() or "expired_card" in error_msg.lower():
-                return f"❌ <b>DECLINED - Tarjeta expirada</b>\n\n꒰⟡꒱ 𝗖𝗖: <code>{cc_data}</code>"
+                return f"❌ <b>DECLINED - Target expired</b>\n\n꒰⟡꒱ 𝗖𝗖: <code>{cc_data}</code>"
             elif "cvc" in error_msg.lower() or "security code" in error_msg.lower():
-                return f"❌ <b>DECLINED - CVV incorrecto</b>\n\n꒰⟡꒱ 𝗖𝗖: <code>{cc_data}</code>"
+                return f"❌ <b>DECLINED - incorrect CVV</b>\n\n꒰⟡꒱ 𝗖𝗖: <code>{cc_data}</code>"
             elif "do not honor" in error_msg.lower():
                 return f"❌ <b>DECLINED - Do Not Honor</b>\n\n꒰⟡꒱ 𝗖𝗖: <code>{cc_data}</code>"
             elif "pickup card" in error_msg.lower():
@@ -185,11 +185,11 @@ def check_card_stripe(cc_data):
             else:
                 return f"❌ <b>DECLINED</b>\n\n꒰⟡꒱ 𝗖𝗖: <code>{cc_data}</code>\n📝 {error_msg}"
         else:
-            return f"✅ <b>APPROVED - Válida</b>\n\n꒰⟡꒱ 𝗖𝗖: <code>{cc_data}</code>\n📧 {email}\n🔑 {password}"
+            return f"✅ <b>APPROVED - VALID LIVE</b>\n\n꒰⟡꒱ 𝗖𝗖: <code>{cc_data}</code>\n📧 {email}\n🔑 {password}"
             
     except Exception as e:
         logger.error(f"Error in check_card: {e}")
-        return f"❌ Error en el proceso: {str(e)}"
+        return f"❌ Error processing card: {str(e)}"
 
 # ========== SIMULACIÓN BRAINTREE ==========
 
@@ -240,9 +240,9 @@ def get_bin_info(bin_number):
 ꒰⟡꒱ 𝗕𝗔𝗡𝗞: {bank} - {country_flag}
 ꒰⟡꒱ 𝗖𝗢𝗨𝗡𝗧𝗥𝗬: {country_name} {country_flag}"""
         else:
-            return "꒰⟡꒱ No hay información disponible"
+            return "꒰⟡꒱ No information available."
     except:
-        return "꒰⟡꒱ No hay información disponible"
+        return "꒰⟡꒱ No information available."
 
 # ========== FUNCIÓN PARA VALIDAR TARJETA (LUHN) ==========
 
@@ -300,8 +300,8 @@ def reg(cc):
 
 def check_subscription():
     markup = types.InlineKeyboardMarkup()
-    btn = types.InlineKeyboardButton("✅ Unirse al canal", url="https://t.me/snoopyrefs")
-    check_btn = types.InlineKeyboardButton("🔄 Verificar", callback_data="check_sub")
+    btn = types.InlineKeyboardButton("✅ Join channel ", url="https://t.me/nativecodes")
+    check_btn = types.InlineKeyboardButton("🔄 Verify", callback_data="check_sub")
     markup.add(btn, check_btn)
     return markup
 
@@ -309,8 +309,8 @@ def check_subscription():
 def check_subscription_callback(call):
     user_id = call.from_user.id
     shown_users.add(user_id)
-    bot.answer_callback_query(call.id, "✅ Verificado")
-    bot.send_message(call.message.chat.id, "✅ Verificado correctamente. Usa /start para continuar.")
+    bot.answer_callback_query(call.id, "✅ Verified")
+    bot.send_message(call.message.chat.id, "✅ Verification successful. Use /start to continue.")
 
 # ========== COMANDOS PRINCIPALES ==========
 
@@ -332,15 +332,15 @@ def start(message):
     btn1 = types.InlineKeyboardButton('✷ Stripe (Real)', callback_data='menu_sp')
     btn2 = types.InlineKeyboardButton('✷ Braintree ($2)', callback_data='menu_bt')
     btn3 = types.InlineKeyboardButton('✷ PayPal ($1)', callback_data='menu_pp')
-    btn4 = types.InlineKeyboardButton('📊 Consultar BIN', callback_data='menu_bin')
-    btn5 = types.InlineKeyboardButton('📚 Ayuda', callback_data='menu_help')
-    btn6 = types.InlineKeyboardButton('👤 Mi ID', callback_data='menu_myid')
+    btn4 = types.InlineKeyboardButton('📊 Check BIN', callback_data='menu_bin')
+    btn5 = types.InlineKeyboardButton('📚 Help', callback_data='menu_help')
+    btn6 = types.InlineKeyboardButton('👤 My ID', callback_data='menu_myid')
     markup.add(btn1, btn2, btn3, btn4, btn5, btn6)
     
     bot.send_message(
         message.chat.id,
-        f"👋 <b>Hola {escape_html(user_name)}</b>\n\n"
-        f"꒰⟡꒱ <b>Verificador de Tarjetas - Múltiples Gateways</b>\n\n"
+        f"👋 <b>Hello {escape_html(user_name)}</b>\n\n"
+        f"꒰⟡꒱ <b>PoriotKE Shopii - CHECKER Gateways</b>\n\n"
         f"Select option from menu below:",
         reply_markup=markup
     )
@@ -348,23 +348,25 @@ def start(message):
 @bot.message_handler(commands=['help'])
 @group_access
 def help_cmd(message):
-    help_text = """📚 <b>COMANDOS </b>
+    help_text = """📚 <b>COMMANDS Menu </b>
 
 /start - Main Menu
 /help - Help menu
 /myid - Check my ID
 
-💳 <b>Verificación REAL:</b>
-<code>/sp NUMERO|MES|AÑO|CVV</code> - Stripe (real)
+<tg-emoji emoji-id='6025939738781814561'>🛍</tg-emoji><b>Stripe Gateway:<tg-emoji emoji-id='6025939738781814561'>🛍</tg-emoji></b>
+<code>/sp CC|MONTH|YEAR|CVV</code> - Stripe (real)
 
-💳 <b>Verification SIMULATED:</b>
-<code>/cc NUMERO|MES|AÑO|CVV</code> - Braintree ($2)
-<code>/pp NUMERO|MES|AÑO|CVV</code> - PayPal ($1)
+💳 <b>CHARGE GATES:</b>
+💳 <b>Braintree SIMULATED:</b>
+<code>/cc CC|MONTH|YEAR|CVV</code> - Braintree ($2)
+💳 <b>Paypal SIMULATED:</b>
+<code>/pp CC|MONTH|YEAR|CVV</code> - PayPal ($1)
 
 📊 <b>Info BIN:</b>
 <code>/bin 493471</code> - BIN Checker
 
-📌 <b>Ejemplos:</b>
+📌 <b>Example:</b>
 <code>/sp 4934719906225220|12|2026|987</code>
 <code>/cc 4111111111111111|12|2025|123</code>
 <code>/pp 4111111111111111|12|2025|123</code>
@@ -380,7 +382,7 @@ def myid(message):
     user_id = message.from_user.id
     bot.reply_to(
         message,
-        f"📊 <b>Tu ID:</b> <code>{user_id}</code>\n<b>Chat ID:</b> <code>{message.chat.id}</code>",
+        f"📊 <b>My ID:</b> <code>{user_id}</code>\n<b>Chat ID:</b> <code>{message.chat.id}</code>",
         parse_mode="HTML"
     )
 
@@ -396,7 +398,7 @@ def cmd_sp(message):
         last_time = command_usage[user_id]
         diff = (datetime.now() - last_time).seconds
         if diff < 20:  # 20 segundos de cooldown para Stripe (es más lento)
-            bot.reply_to(message, f"⏳ Espera {20-diff} segundos")
+            bot.reply_to(message, f"⏳ Please wait{20-diff} seconds")
             return
     
     # Obtener la tarjeta del mensaje
@@ -406,7 +408,7 @@ def cmd_sp(message):
     if len(parts) < 2:
         bot.reply_to(
             message,
-            "❌ <b>Formato incorrecto</b>\n\nUsa: <code>/sp NUMERO|MES|AÑO|CVV</code>\nEjemplo: <code>/sp 4934719906225220|12|2026|987</code>",
+            "❌ <b>Format incorrect</b>\n\nUse: <code>/sp CC|MONTH|YEAR|CVV</code>\nExample: <code>/sp 4934719906225220|12|2026|987</code>",
             parse_mode="HTML"
         )
         return
@@ -418,15 +420,15 @@ def cmd_sp(message):
     if not cc_validado:
         bot.reply_to(
             message,
-            "❌ <b>Formato de tarjeta inválido</b>\n\n"
-            "Usa: <code>NUMERO|MES|AÑO|CVV</code>\n"
-            "Ejemplo: <code>4934719906225220|12|2026|987</code>",
+            "❌ <b>Invalid Gateway Format</b>\n\n"
+            "Usa: <code>CC|MONTH|YEAR|CVV</code>\n"
+            "Example: <code>4934719906225220|12|2026|987</code>",
             parse_mode="HTML"
         )
         return
     
     # Mensaje de proceso
-    progress_msg = bot.reply_to(message, "⏳ <b>Verificando tarjeta con Stripe (real)...</b>", parse_mode="HTML")
+    progress_msg = bot.reply_to(message, "⏳ <b>Checking card with Stripe Gateway (live)...**</b>", parse_mode="HTML")
     
     try:
         # Actualizar tiempo de uso
@@ -456,7 +458,7 @@ def cmd_sp(message):
         
     except Exception as e:
         bot.edit_message_text(
-            f"❌ <b>Error inesperado:</b> {escape_html(str(e))}",
+            f"❌ <b>Unexpected error.:</b> {escape_html(str(e))}",
             chat_id=message.chat.id,
             message_id=progress_msg.message_id,
             parse_mode="HTML"
@@ -475,7 +477,7 @@ def cmd_cc(message):
         last_time = command_usage[user_id]
         diff = (datetime.now() - last_time).seconds
         if diff < 10:
-            bot.reply_to(message, f"⏳ Espera {10-diff} segundos")
+            bot.reply_to(message, f"⏳ Please wait {10-diff} seconds")
             return
     
     # Obtener la tarjeta del mensaje
@@ -485,7 +487,7 @@ def cmd_cc(message):
     if len(parts) < 2:
         bot.reply_to(
             message,
-            "❌ <b>Formato incorrecto</b>\n\nUsa: <code>/cc NUMERO|MES|AÑO|CVV</code>\nEjemplo: <code>/cc 4111111111111111|12|2025|123</code>",
+            "❌ <b>Format incorrect</b>\n\nUsa: <code>/cc CARD|MONTH|YEAR|CVV</code>\nEjemplo: <code>/cc 4111111111111111|12|2025|123</code>",
             parse_mode="HTML"
         )
         return
@@ -497,14 +499,14 @@ def cmd_cc(message):
     if not cc_validado:
         bot.reply_to(
             message,
-            "❌ <b>Formato de tarjeta inválido</b>\n\n"
-            "Usa: <code>NUMERO|MES|AÑO|CVV</code>",
+            "❌ <b>Invalid Card Format</b>\n\n"
+            "Usa: <code>CARD|MONTH|YEAR|CVV</code>",
             parse_mode="HTML"
         )
         return
     
     # Mensaje de proceso
-    progress_msg = bot.reply_to(message, "⏳ <b>Verificando con Braintree...</b>", parse_mode="HTML")
+    progress_msg = bot.reply_to(message, "⏳ <b>Checking cards with Braintree Gateway...</b>", parse_mode="HTML")
     
     try:
         command_usage[user_id] = datetime.now()
@@ -514,17 +516,17 @@ def cmd_cc(message):
         elapsed = time.time() - start_time
         
         bin_info = get_bin_info(cc_validado[:6])
-        username = escape_html(message.from_user.username or 'Anónimo')
+        username = escape_html(message.from_user.username or 'Annomymos')
         
-        response = f"""✦ <b>#Braintree $2.00</b>
+        response = f"""<tg-emoji emoji-id='6025939738781814561'>🛍</tg-emoji>✦<b>#Braintree $2.00<tg-emoji emoji-id='6025939738781814561'>🛍</tg-emoji></b>
 — — — — — — — — — — — — — — — 
 <b>꒰⟡꒱ 𝗖𝗖:</b> <code>{escape_html(cc_validado)}</code>
 <b>꒰⟡꒱ 𝗥𝗘𝗦𝗣𝗢𝗡𝗦𝗘:</b> <code>{escape_html(result)}</code>
 — — — — — — — — — — — — — — — 
 {bin_info}
 — — — — — — — — — — — — — — — 
-<b>꒰⟡꒱ 𝗧𝗜𝗘𝗠𝗣𝗢:</b> {elapsed:.2f}s
-<b>꒰⟡꒱ 𝗨𝗦𝗨𝗔𝗥𝗜𝗢:</b> @{username}"""
+<b>꒰⟡꒱ 𝗧𝗜𝗠𝗘:</b> {elapsed:.2f}s
+<b>꒰⟡꒱ 𝗨𝗦𝗘𝗥:</b> @{username}"""
         
         bot.edit_message_text(response, chat_id=message.chat.id, message_id=progress_msg.message_id, parse_mode="HTML")
         
@@ -543,7 +545,7 @@ def cmd_pp(message):
         last_time = command_usage[user_id]
         diff = (datetime.now() - last_time).seconds
         if diff < 10:
-            bot.reply_to(message, f"⏳ Espera {10-diff} segundos")
+            bot.reply_to(message, f"⏳ Please wait {10-diff} seconds")
             return
     
     # Obtener la tarjeta del mensaje
@@ -553,7 +555,7 @@ def cmd_pp(message):
     if len(parts) < 2:
         bot.reply_to(
             message,
-            "❌ <b>Formato incorrecto</b>\n\nUsa: <code>/pp NUMERO|MES|AÑO|CVV</code>\nEjemplo: <code>/pp 4111111111111111|12|2025|123</code>",
+            "❌ <b>Format incorrect</b>\n\nUse: <code>/pp CARD|MONTH|YEAR|CVV</code>\nExample: <code>/pp 4111111111111111|12|2025|123</code>",
             parse_mode="HTML"
         )
         return
@@ -565,14 +567,14 @@ def cmd_pp(message):
     if not cc_validado:
         bot.reply_to(
             message,
-            "❌ <b>Formato de tarjeta inválido</b>\n\n"
-            "Usa: <code>NUMERO|MES|AÑO|CVV</code>",
+            "❌ <b>Format Invalid</b>\n\n"
+            "Usa: <code>CARD|MONTH|YEAR|CVV</code>",
             parse_mode="HTML"
         )
         return
     
     # Mensaje de proceso
-    progress_msg = bot.reply_to(message, "⏳ <b>Verificando con PayPal...</b>", parse_mode="HTML")
+    progress_msg = bot.reply_to(message, "⏳ <b>Cheking card with PayPal Gateway...</b>", parse_mode="HTML")
     
     try:
         command_usage[user_id] = datetime.now()
@@ -582,17 +584,17 @@ def cmd_pp(message):
         elapsed = time.time() - start_time
         
         bin_info = get_bin_info(cc_validado[:6])
-        username = escape_html(message.from_user.username or 'Anónimo')
+        username = escape_html(message.from_user.username or 'Anonymous')
         
-        response = f"""⚝ <b>#PayPal $1.00</b>
+        response = f""" <tg-emoji emoji-id='6025939738781814561'>🛍</tg-emoji><b>#PayPal $1.00<tg-emoji emoji-id='6025939738781814561'>🛍</tg-emoji></b>
 — — — — — — — — — — — — — — — 
 <b>꒰⟡꒱ 𝗖𝗖:</b> <code>{escape_html(cc_validado)}</code>
 <b>꒰⟡꒱ 𝗥𝗘𝗦𝗣𝗢𝗡𝗦𝗘:</b> <code>{escape_html(result)}</code>
 — — — — — — — — — — — — — — — 
 {bin_info}
 — — — — — — — — — — — — — — — 
-<b>꒰⟡꒱ 𝗧𝗜𝗘𝗠𝗣𝗢:</b> {elapsed:.2f}s
-<b>꒰⟡꒱ 𝗨𝗦𝗨𝗔𝗥𝗜𝗢:</b> @{username}"""
+<b>꒰⟡꒱ 𝗧𝗜𝗠𝗘:</b> {elapsed:.2f}s
+<b>꒰⟡꒱ 𝗨𝗦𝗘𝗥:</b> @{username}"""
         
         bot.edit_message_text(response, chat_id=message.chat.id, message_id=progress_msg.message_id, parse_mode="HTML")
         
@@ -610,7 +612,7 @@ def cmd_bin(message):
     if len(parts) < 2:
         bot.reply_to(
             message,
-            "❌ <b>Formato incorrecto</b>\n\nUsa: <code>/bin 493471</code>",
+            "❌ <b>Format incorrect</b>\n\nUsa: <code>/bin 493471</code>",
             parse_mode="HTML"
         )
         return
@@ -621,12 +623,12 @@ def cmd_bin(message):
     if not re.match(r'^\d{6}$', bin_number):
         bot.reply_to(
             message,
-            "❌ <b>BIN inválido</b>\n\nEl BIN debe tener exactamente 6 dígitos numéricos.",
+            "❌ <b>BIN invalid</b>\n\nThe BIN must contain exactly 6 numeric digits.",
             parse_mode="HTML"
         )
         return
     
-    progress_msg = bot.reply_to(message, "⏳ <b>Consultando información del BIN...</b>", parse_mode="HTML")
+    progress_msg = bot.reply_to(message, "⏳ <b>Checking BIN information...</b>", parse_mode="HTML")
     
     bin_info = get_bin_info(bin_number)
     
@@ -647,12 +649,12 @@ def menu_sp(call):
     bot.edit_message_text(
         chat_id=call.message.chat.id,
         message_id=call.message.message_id,
-        text="✷ <b>Stripe - Verificación REAL</b>\n\n"
-             "Usa: <code>/sp NUMERO|MES|AÑO|CVV</code>\n\n"
-             "<b>Ejemplo:</b>\n"
+        text="<tg-emoji emoji-id='6025939738781814561'>🛍</tg-emoji>✷ <b>𝙂𝘼𝙏𝙀𝙒𝘼𝙔 - 𝙎𝙏𝙍𝙄𝙋𝙀 𝘼𝙐𝙏𝙃<tg-emoji emoji-id='6025939738781814561'>🛍</tg-emoji></b>\n\n"
+             "Usa: <code>/sp CARD|MONTH|YEAR|CVV</code>\n\n"
+             "<b>Example:</b>\n"
              "<code>/sp 4934719906225220|12|2026|987</code>\n\n"
-             "⚠️ Esta verificación es <b>real</b> usando Stripe.\n"
-             "Las APPROVEDs incluirán email y contraseña.",
+             "⚠️  𝙎𝙏𝙍𝙄𝙋𝙀 𝘼𝙐𝙏𝙃 <b>𝙂𝘼𝙏𝙀𝙒𝘼𝙔</b> checking...\n"
+             "The APPROVED results will include email and password.",
         reply_markup=markup,
         parse_mode="HTML"
     )
@@ -665,8 +667,8 @@ def menu_bt(call):
     bot.edit_message_text(
         chat_id=call.message.chat.id,
         message_id=call.message.message_id,
-        text="✷ <b>Braintree $2.00</b>\n\n"
-             "Usa: <code>/cc NUMERO|MES|AÑO|CVV</code>\n\n"
+        text="<tg-emoji emoji-id='6026316531967726726'>🎁</tg-emoji>✷ <b>Braintree $2.00</b>\n\n"
+             "Usa: <code>/cc CARD|MONTH|YEAR|CVV</code>\n\n"
              "<b>Ejemplo:</b>\n"
              "<code>/cc 4111111111111111|12|2025|123</code>",
         reply_markup=markup,
@@ -681,8 +683,8 @@ def menu_pp(call):
     bot.edit_message_text(
         chat_id=call.message.chat.id,
         message_id=call.message.message_id,
-        text="✷ <b>PayPal Custom $1.00</b>\n\n"
-             "Usa: <code>/pp NUMERO|MES|AÑO|CVV</code>\n\n"
+        text="<tg-emoji emoji-id='6026316531967726726'>🎁</tg-emoji>✷ <b>PayPal Custom $1.00</b>\n\n"
+             "Usa: <code>/pp CARD|MONTH|YEAR|CVV</code>\n\n"
              "<b>Ejemplo:</b>\n"
              "<code>/pp 4111111111111111|12|2025|123</code>",
         reply_markup=markup,
@@ -692,14 +694,14 @@ def menu_pp(call):
 @bot.callback_query_handler(func=lambda call: call.data == 'menu_bin')
 def menu_bin(call):
     markup = types.InlineKeyboardMarkup()
-    markup.add(types.InlineKeyboardButton('⬅️ Volver', callback_data='volver'))
+    markup.add(types.InlineKeyboardButton('⬅️ Back', callback_data='volver'))
     
     bot.edit_message_text(
         chat_id=call.message.chat.id,
         message_id=call.message.message_id,
-        text="📊 <b>Consultar BIN</b>\n\n"
+        text="📊 <b>BIN  Checker</b>\n\n"
              "Usa: <code>/bin 493471</code>\n\n"
-             "<b>Ejemplo:</b>\n"
+             "<b>Example:</b>\n"
              "<code>/bin 493471</code>",
         reply_markup=markup,
         parse_mode="HTML"
@@ -708,19 +710,19 @@ def menu_bin(call):
 @bot.callback_query_handler(func=lambda call: call.data == 'menu_help')
 def menu_help(call):
     markup = types.InlineKeyboardMarkup()
-    markup.add(types.InlineKeyboardButton('⬅️ Volver', callback_data='volver'))
+    markup.add(types.InlineKeyboardButton('⬅️ Back', callback_data='volver'))
     
     help_text = """📚 <b>HELP</b>
 
-<b>Available commands:</b>
+<b><tg-emoji emoji-id='6025939738781814561'>🛍</tg-emoji>Available commands:<tg-emoji emoji-id='6025939738781814561'>🛍</tg-emoji></b>
 • <code>/sp</code> - Stripe (real)
 • <code>/cc</code> - Braintree
 • <code>/pp</code> - PayPal
-• <code>/bin</code> - Consultar BIN
+• <code>/bin</code> - Check BIN
 • <code>/myid</code> - Ver tu ID
 
-<b>Formato tarjeta:</b>
-<code>NUMERO|MES|AÑO|CVV</code>
+<b>Format:</b>
+<code>CARD|MONTH|YEAR|CVV</code>
 
 <b>Example:</b>
 <code>4934719906225220|12|2026|987</code>"""
@@ -761,8 +763,8 @@ def volver(call):
     btn2 = types.InlineKeyboardButton('✷ Braintree ($2)', callback_data='menu_bt')
     btn3 = types.InlineKeyboardButton('✷ PayPal ($1)', callback_data='menu_pp')
     btn4 = types.InlineKeyboardButton('📊 Consultar BIN', callback_data='menu_bin')
-    btn5 = types.InlineKeyboardButton('📚 Ayuda', callback_data='menu_help')
-    btn6 = types.InlineKeyboardButton('👤 Mi ID', callback_data='menu_myid')
+    btn5 = types.InlineKeyboardButton('📚 Help', callback_data='menu_help')
+    btn6 = types.InlineKeyboardButton('👤 My ID', callback_data='menu_myid')
     markup.add(btn1, btn2, btn3, btn4, btn5, btn6)
 
     bot.edit_message_text(
