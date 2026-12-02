@@ -17,11 +17,11 @@ logging.basicConfig(format='%(asctime)s - %(name)s - %(levelname)s - %(message)s
 logger = logging.getLogger(__name__)
 
 # Token del bot
-token = '8578030631:AAHI2X9ehFlRkjOcuid_ao3NPnEqk-AZZmg'
+token = '9149283047:AAFbbjU0I2f7h629IhN__OoiYgYF8SSpYSA'
 bot = telebot.TeleBot(token, parse_mode="HTML")
 
 # Admin ID (solo para comandos especiales)
-admin = 5541778617
+admin = 8497942639
 
 # Variables globales
 command_usage = {}
