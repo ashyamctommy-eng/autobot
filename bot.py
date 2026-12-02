@@ -29,7 +29,7 @@ shown_users = set()
 stopuser = {}
 user_sessions = {}
 
-# ========== SIN NINGUNA RESTRICCIÓN ==========
+#========== WITHOUT ANY RESTRICTIONS ==========
 def group_access(func):
     def wrapper(message):
         return func(message)
@@ -41,7 +41,7 @@ def escape_html(text):
         return ""
     return html.escape(str(text))
 
-# ========== FUNCIÓN DE VERIFICACIÓN DE TARJETAS (STRIPE REAL) ==========
+# ========== **REAL STRIPE CARD VERIFICATION FUNCTION** ==========
 
 def check_card_stripe(cc_data):
     """
